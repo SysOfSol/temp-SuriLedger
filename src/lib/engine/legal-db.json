@@ -1,0 +1,144 @@
+{
+  "_meta": {
+    "version": "1.0.0",
+    "source": "Wet BTW S.B. 2023 no. 126 + IB Wetgeving 2024",
+    "lastUpdated": "2024-01-01",
+    "currency": "SRD"
+  },
+  "vat": {
+    "standard": {
+      "rate": 10,
+      "description": "Standaard BTW-tarief",
+      "reference": "Wet BTW S.B. 2023 no. 126, Art. 3"
+    },
+    "reduced": {
+      "rate": 5,
+      "description": "Verlaagd tarief voor basisdiensten",
+      "reference": "Bijlage 4",
+      "applies_to": [
+        "Water (drinkwater)",
+        "Elektriciteit (EBS)",
+        "Kookgas (Ogane, LPG)",
+        "Brandstof (diesel en benzine)"
+      ]
+    },
+    "exempt": {
+      "rate": 0,
+      "description": "BTW-vrijgesteld",
+      "reference": "Bijlage 2",
+      "applies_to": [
+        "Basisgoederen (rijst, meel, suiker, zout)",
+        "Medische diensten en medicijnen",
+        "Onderwijs en schoolmaterialen",
+        "Agrarische producten (lokaal geproduceerd)",
+        "Financiële diensten"
+      ]
+    },
+    "luxury": {
+      "rate": 25,
+      "description": "Luxe tarief",
+      "reference": "Bijlage 5",
+      "applies_to": [
+        "Personenauto's met waarde > USD 40.000",
+        "Motoren > 125cc",
+        "Juwelen en luxe goederen"
+      ]
+    },
+    "zero_rate_export": {
+      "rate": 0,
+      "description": "Nul-tarief voor export",
+      "reference": "Art. 7",
+      "applies_to": [
+        "Export van goederen buiten Suriname",
+        "Diensten geleverd aan buitenlandse opdrachtgevers (remittances)"
+      ]
+    },
+    "filing": {
+      "deadline": "vóór de 16e van de maand volgend op het aangifte-tijdvak",
+      "reference": "Art. 14",
+      "frequency": "maandelijks"
+    },
+    "refund": {
+      "procedure": "BTW-teruggave aanvragen bij Belastingdienst",
+      "reference": "Art. 17 lid 8",
+      "conditions": [
+        "Aantoonbaar meer BTW betaald op inkoop dan ontvangen op verkoop",
+        "Aanvraag binnen 3 jaar na het tijdvak",
+        "Valide facturen met BTW-nummer leverancier"
+      ]
+    }
+  },
+  "income_tax": {
+    "tax_free_annual": 108000,
+    "tax_free_monthly": 9000,
+    "professional_deduction_annual": 4800,
+    "monthly_credit": 400,
+    "reference": "IB Wetgeving 2024",
+    "brackets": [
+      { "from": 0,      "to": 42000,   "rate": 8,  "label": "Eerste schijf" },
+      { "from": 42001,  "to": 84000,   "rate": 18, "label": "Tweede schijf" },
+      { "from": 84001,  "to": 126000,  "rate": 28, "label": "Derde schijf"  },
+      { "from": 126001, "to": null,    "rate": 38, "label": "Vierde schijf" }
+    ],
+    "notes": [
+      "Schijven gelden op jaarbasis boven de belastingvrije som van SRD 108.000",
+      "Belastingkorting van SRD 400/maand wordt direct afgetrokken van de te betalen belasting",
+      "Zelfstandigen mogen SRD 4.800 per jaar aftrekken als beroepskosten"
+    ]
+  },
+  "sector_rules": {
+    "retail": {
+      "key_notes": [
+        "Inklaringskosten zijn aftrekbaar als bedrijfskosten",
+        "USD-huur: wisselkoers op betaaldatum toepassen",
+        "Consignatie-inkomen: BTW pas verschuldigd bij verkoop, niet bij ontvangst goederen"
+      ]
+    },
+    "services": {
+      "key_notes": [
+        "Remittances (buitenlandse betalingen voor exportdiensten): 0% BTW",
+        "SaaS-abonnementen van buitenlandse aanbieders: geen Surinaamse BTW, maar digitale dienstenheffing kan van toepassing zijn",
+        "Internationale bankkosten zijn aftrekbaar als bedrijfskosten"
+      ]
+    },
+    "construction": {
+      "key_notes": [
+        "Daggelders (week-cash-betalingen): zonder BTW, wel loonheffing op zelfstandigen",
+        "Materiaal-voorschotten: pas verantwoorden als inkomen bij oplevering project",
+        "USD-waarde vastzetten in offertes beschermt tegen koersverlies (Rate Locking)"
+      ]
+    },
+    "transport": {
+      "key_notes": [
+        "Brandstof: 5% BTW (verlaagd tarief Bijlage 4)",
+        "Politieboetes zijn NIET aftrekbaar als bedrijfskosten",
+        "Bandenkosten door slechte wegen zijn aftrekbaar als onderhoud"
+      ]
+    },
+    "hospitality": {
+      "key_notes": [
+        "SAB Slijtvergunning (alcoholvergunning) is jaarlijks verplicht voor horecabedrijven",
+        "Service charge (10% tip) is belast met 10% BTW als het de onderneming toekomt",
+        "Bederf door stroomuitval is aftrekbaar als bedrijfsverlies mits gedocumenteerd"
+      ]
+    }
+  },
+  "proactive_alerts": {
+    "vat_reminder": {
+      "trigger": "monthly",
+      "message_template": "Je hebt deze maand SRD {vat_paid} aan BTW betaald op inkoop. Vergeet dit niet te verrekenen in je aangifte vóór de 16e!"
+    },
+    "threshold_warning": {
+      "trigger": "85_percent_of_tax_free",
+      "message_template": "Je nadert de belastingvrije som van SRD 108.000. Je volgende inkomsten worden belast met 8% inkomstenbelasting."
+    },
+    "bracket_crossing": {
+      "trigger": "90_percent_of_bracket",
+      "message_template": "Je nadert een belastingschijf-grens. Bij overschrijding stijgt je marginale tarief."
+    },
+    "vat_filing_due": {
+      "trigger": "10th_of_month",
+      "message_template": "Herinnering: BTW-aangifte voor de vorige maand is verschuldigd vóór de 16e. Controleer je BTW-saldo."
+    }
+  }
+}
